@@ -17,7 +17,104 @@
 
   <style>
     /* Navbar */
-    .navbar {
+     .navbar {
+      background-color: transparent !important;
+      position: fixed;
+      width: 100%;
+      z-index: 999;
+      transition: all 0.3s ease-in-out;
+      padding: 15px 0;
+    }
+
+    .navbar.scrolled {
+      background-color: #fff !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-brand i {
+      font-size: 1.6rem;
+      color: #3B82F6;
+    }
+
+    .navbar.scrolled .navbar-brand {
+      color: #0b2447 !important;
+    }
+
+    /* ===== Navbar Links ===== */
+    .navbar-nav {
+      gap: 25px;
+      align-items: center;
+    }
+
+    .navbar-nav .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #dbeafe !important;
+    }
+
+    .navbar.scrolled .nav-link {
+      color: #0b2447 !important;
+    }
+
+    /* ===== Book Button ===== */
+    .btn-book {
+      background-color: #3B82F6;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-book:hover {
+      background-color: #1E60D1;
+      color: #fff;
+    }
+
+    /* ===== Mobile Menu ===== */
+    @media (max-width: 992px) {
+      .navbar-collapse {
+        background: rgba(13, 27, 76, 0.97);
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 15px;
+      }
+
+      .navbar-nav .nav-link {
+        color: #fff !important;
+        font-size: 1.1rem;
+        text-align: center;
+        padding: 10px 0;
+      }
+
+      .navbar-toggler {
+        border: none;
+        background-color: #ffffff;
+        border-radius: 4px;
+      }
+
+      .navbar-toggler:focus {
+        box-shadow: none;
+      }
+
+      .btn-book {
+        display: block !important;
+        margin: 10px auto 0;
+      }}
+    /* .navbar {
       background-color: transparent !important;
       position: fixed;
       width: 100%;
@@ -53,7 +150,6 @@
       color: #0b2447 !important;
     }
 
-    /* Book Button */
     .btn-book {
       background-color: #3B82F6;
       color: #fff;
@@ -65,7 +161,7 @@
     .btn-book:hover {
       background-color: #1E60D1;
       color: #fff;
-    }
+    } */
 
     /* Hero Carousel */
     .carousel-item {
@@ -176,7 +272,7 @@
   <nav class="navbar navbar-expand-lg">
     <div class="container d-flex justify-content-between align-items-center">
       <a class="navbar-brand d-flex align-items-center" href="#"data-aos="zoom-in">
-        <i class="fa-solid fa-tooth text-primary me-2" ></i> dental
+        <i class="fa-solid fa-tooth text-primary me-2" ></i> Nallam Multispeciality Dental Clinic
       </a>
 
       <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
@@ -269,7 +365,7 @@
         <small data-aos="fade-left"><i class="bi bi-heart-pulse-fill"></i> About Us</small>
         <h2 data-aos="fade-left">Your Trusted Partner for a Brighter, Healthier Smile</h2>
         <p data-aos="fade-left">
-          At Dentia, we believe that every smile deserves expert care. Our clinic combines advanced dental technology 
+          At Nallam Multispeciality Dental Clinic, we believe that every smile deserves expert care. Our clinic combines advanced dental technology 
           with a gentle, personalized approach to help you achieve optimal oral health and confidence. From routine 
           cleanings to cosmetic and restorative treatments, we make dental visits comfortable, safe, and stress-free 
           for every patient.
@@ -379,7 +475,7 @@
             <small data-aos="fade-right">Why Choose Us</small>
             <h2 data-aos="fade-right">Exceptional Dental Care with a Personal Touch</h2>
             <p data-aos="fade-right">
-              At <strong>Dental</strong>, we believe every smile deserves individual attention.
+              At <strong>Nallam Multispeciality Dental Clinic</strong>, we believe every smile deserves individual attention.
               Our state-of-the-art technology, experienced dentists, and gentle approach
               ensure you receive high-quality, stress-free dental care you can rely on.
             </p>
@@ -509,7 +605,7 @@
       <div class="stats-content-inner">
         <h2 data-aos="zoom-in">Your <span>Smile</span>, Our Priority</h2>
         <p data-aos="zoom-in">
-          At <strong>Dental</strong>, we’re dedicated to transforming smiles through expert care and
+          At <strong>Nallam Multispeciality Dental Clinic</strong>, we’re dedicated to transforming smiles through expert care and
           the latest dental innovations. Our compassionate approach ensures every patient feels
           confident and cared for — because your smile deserves the best.
         </p>
@@ -667,7 +763,7 @@
         <!-- Logo & About -->
         <div class="col-lg-4 col-md-6">
           <div class="footer-logo">
-            <h4 data-aos="zoom-in">Dental</h4>
+            <h4 data-aos="zoom-in">Nallam Multispeciality Dental Clinic</h4>
           </div>
           <p data-aos="zoom-in">
             We provide exceptional dental care with advanced technology and a compassionate team.
@@ -709,8 +805,9 @@
         <div class="col-lg-3 col-md-6">
           <h5 data-aos="zoom-in">Contact Us</h5>
           <div class="contact-info">
-            <p data-aos="zoom-in"><i class="fa-solid fa-location-dot"></i> Your Address</p>
-            <p data-aos="zoom-in"><i class="fa-solid fa-phone"></i> Your Mobile Number</p>
+            <p data-aos="zoom-in"><i class="fa-solid fa-location-dot"></i>No. 1/144, Opposite Cresent Hotel, Poonamallee High Road, Vanagaram-600095</p>
+            <p data-aos="zoom-in"><i class="fa-solid fa-phone"></i> 07947428496
+</p>
             <p data-aos="zoom-in"><i class="fa-solid fa-envelope"></i> Your Email</p>
           </div>
         </div>
@@ -718,7 +815,7 @@
 
       <!-- Footer Bottom -->
       <div class="footer-bottom mt-4">
-        <p>© 2025 Dental Dental Care. All Rights Reserved. | Designed with 💙 by YourName</p>
+        <p>© 2025 Nallam Multispeciality Dental Clinic. All Rights Reserved. | Designed with 💙 by YourName</p>
       </div>
     </div>
   </footer>
