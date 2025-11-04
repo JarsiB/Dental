@@ -286,14 +286,59 @@
         </ul>
       </div>
 
-      <a href="#" class="btn btn-book d-none d-lg-block"data-aos="zoom-in">Book Appointment</a>
+      <!-- <a href="#" class="btn btn-book d-none d-lg-block"data-aos="zoom-in">Book Appointment</a> -->
+       <a
+  href="#"
+  class="btn btn-book d-none d-lg-block"
+  data-aos="zoom-in"
+  data-bs-toggle="modal"
+  data-bs-target="#appointmentModal"
+>
+  Book Appointment
+</a>
 
       <button class="navbar-toggler bg-white ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </nav>
-
+<div
+  class="modal fade"
+  id="appointmentModal"
+  tabindex="-1"
+  aria-labelledby="appointmentModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="appointmentModalLabel">Book Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="appointmentForm">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="number" class="form-control" name="Mobile Number" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" name="message" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
   <!-- Hero Carousel -->
 <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
     <div class="carousel-inner">
@@ -815,7 +860,7 @@
 
       <!-- Footer Bottom -->
       <div class="footer-bottom mt-4">
-        <p>© 2025 Nallam Multispeciality Dental Clinic. All Rights Reserved. | Designed with 💙 by YourName</p>
+        <p>© 2025 Optimista. All Rights Reserved. | Designed with 💙 by YourName</p>
       </div>
     </div>
   </footer>
@@ -833,5 +878,35 @@
       }
     });
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function () {
+    emailjs.init("-6bN_WZYEvF6PqT6S"); // Replace with your EmailJS public key
+  })();
+
+  document
+    .getElementById("appointmentForm")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      emailjs
+        .sendForm("service_lheitq6", "template_uxwihi7", this)
+        .then(
+          function () {
+            alert("Appointment booked! We'll contact you soon.");
+            document.getElementById("appointmentForm").reset();
+            var modal = bootstrap.Modal.getInstance(
+              document.getElementById("appointmentModal")
+            );
+            modal.hide();
+          },
+          function (error) {
+            alert("Failed to send. Please try again later.");
+            console.log("FAILED...", error);
+          }
+        );
+    });
+</script>
+
 </body>
 </html>
